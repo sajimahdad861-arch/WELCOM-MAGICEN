@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Magic Board - Perfect System</title>
+    <style>
+        /* إخفاء أي هوامش وضمان سواد كامل */
+        body, html { 
+            margin: 0; padding: 0; height: 100%; width: 100%;
+            overflow: hidden; background: #000;
+            user-select: none; -webkit-tap-highlight-color: transparent;
+        }
+
+        /* شاشة السبورة الخضراء التحتية */
+        .main-board {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: #1e3d33;
+            background-image: radial-gradient(#2c5d4b 1px, transparent 1px);
+            background-size: 20px 20px;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 1;
+        }
+
+        /* شاشة التعتيم (تبدو كأن الهاتف مطفأ) */
+        #lock-screen {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            z-index: 5000;
+            display: block;
+        }
+
+        #magic-text {
+            color: #ffffff; font-size: 90px; font-weight: bold;
+            text-align: center; width: 90%;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+            display: none;
+        }
+
+        /* حاوية التحكم السرية - تغطي كامل الشاشة فوق السواد */
+        .secret-container {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            z-index: 6000;
+        }
+
+        /* الصفوف السرية بارتفاع 200px لكل صف */
+        .secret-row {
+            height: 200px;
+            display: flex; 
+            flex-direction: row; 
+            width: 100%;
+        }
+        
+        .row-bottom {
+            margin-top: auto; /* دفع الصف الثاني ليكون في الأسفل تماماً */
+        }
+
+        /* المربعات السرية المكبرة (العرض متساوي بالتساوي 33.33% لكل مربع) */
+        .zone {
+            flex: 1;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.005); /* خيال لا يراه المشاهد */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="lock-screen"></div>
+
+    <div class="main-board">
+        <div id="magic-text">تم التوقع بنجاح! 🎩</div>
+    </div>
+
+    <div class="secret-container">
+        <div class="secret-row">
+            <div class="zone" id="zone-1"></div>
+            <div class="zone" id="zone-2"></div>
+            <div class="zone" id="zone-3"></div>
+        </div>
+        
+        <div class="secret-row row-bottom">
+            <div class="zone" id="zone-4"></div>
+            <div class="zone" id="zone-5"></div>
+            <div class="zone" id="zone-6"></div>
+        </div>
+    </div>
+
+    <script>
+        const lockScreen = document.getElementById('lock-screen');
+        const magicText = document.getElementById('magic-text');
+        const secretContainer = document.querySelector('.secret-container');
+
+        // دالة كشف الخدعة وإظهار السبورة والنص عند الضغط على أي منطقة سرية
+        function revealMagic() {
+            lockScreen.style.display = 'none';
+            secretContainer.style.display = 'none';
+            magicText.style.display = 'block';
+        }
+
+        // ربط المناطق الـ 6 بالأمر السري
+        document.getElementById('zone-1').addEventListener('click', revealMagic);
+        document.getElementById('zone-2').addEventListener('click', revealMagic);
+        document.getElementById('zone-3').addEventListener('click', revealMagic);
+        document.getElementById('zone-4').addEventListener('click', revealMagic);
+        document.getElementById('zone-5').addEventListener('click', revealMagic);
+        document.getElementById('zone-6').addEventListener('click', revealMagic);
+    </script>
+
+</body>
+</html>
